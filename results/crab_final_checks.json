@@ -1,0 +1,133 @@
+{
+ "label": "POST-UNBLINDING, NOT BLIND",
+ "source": "tools/paper/crab_final_checks.py",
+ "n_accepted": 146,
+ "matched_sector_centre_sensitivity": {
+  "own_centre": {
+   "centre": [
+    10.08104840028698,
+    -2.2573394503043294
+   ],
+   "correlation_with_martin": 0.8694479002366233,
+   "pa_sectors": [
+    {
+     "pa_centre_deg": 0,
+     "n": 20,
+     "t_conv": 1107.4331321193204,
+     "sd": 4.043867943818645
+    },
+    {
+     "pa_centre_deg": 45,
+     "n": 8,
+     "t_conv": 1119.504050876796,
+     "sd": 5.648614651311822
+    },
+    {
+     "pa_centre_deg": 90,
+     "n": 22,
+     "t_conv": 1099.6838445441047,
+     "sd": 5.773728656158582
+    },
+    {
+     "pa_centre_deg": 135,
+     "n": 29,
+     "t_conv": 1107.749366744777,
+     "sd": 3.230995134492034
+    },
+    {
+     "pa_centre_deg": 180,
+     "n": 10,
+     "t_conv": 1111.502959208146,
+     "sd": 8.000678358806375
+    },
+    {
+     "pa_centre_deg": 225,
+     "n": 14,
+     "t_conv": 1113.6559276450582,
+     "sd": 4.132670247943042
+    },
+    {
+     "pa_centre_deg": 270,
+     "n": 14,
+     "t_conv": 1099.8632841891113,
+     "sd": 2.6790346755056773
+    },
+    {
+     "pa_centre_deg": 315,
+     "n": 29,
+     "t_conv": 1112.5725757385771,
+     "sd": 2.861734814315547
+    }
+   ]
+  },
+  "martin_centre": {
+   "centre": [
+    10.096108304801163,
+    -5.499900105917461
+   ],
+   "correlation_with_martin": 0.09922303873310612,
+   "pa_sectors": [
+    {
+     "pa_centre_deg": 0,
+     "n": 21,
+     "t_conv": 1081.9080154858345,
+     "sd": 3.788432643978714
+    },
+    {
+     "pa_centre_deg": 45,
+     "n": 9,
+     "t_conv": 1099.2096157420303,
+     "sd": 5.956333758376693
+    },
+    {
+     "pa_centre_deg": 90,
+     "n": 21,
+     "t_conv": 1101.1262319896643,
+     "sd": 6.68596182474446
+    },
+    {
+     "pa_centre_deg": 135,
+     "n": 29,
+     "t_conv": 1120.723802576817,
+     "sd": 3.1670450196039286
+    },
+    {
+     "pa_centre_deg": 180,
+     "n": 10,
+     "t_conv": 1140.3896370116365,
+     "sd": 10.225018604650597
+    },
+    {
+     "pa_centre_deg": 225,
+     "n": 13,
+     "t_conv": 1133.729367847169,
+     "sd": 5.007671879800757
+    },
+    {
+     "pa_centre_deg": 270,
+     "n": 14,
+     "t_conv": 1101.2591574636203,
+     "sd": 2.8073839537710206
+    },
+    {
+     "pa_centre_deg": 315,
+     "n": 29,
+     "t_conv": 1098.6336752365123,
+     "sd": 3.2220786167304616
+    }
+   ]
+  }
+ },
+ "paired_shift_20arcsec": {
+  "n_common": 143,
+  "n_pointings": 8,
+  "difference": 7.6503835775297375,
+  "patch_bootstrap_sd": 1.8631250944236466,
+  "pointing_bootstrap_sd": 1.3142000574963222,
+  "pointing_bootstrap_95": [
+   6.261833738866864,
+   11.014249977429506
+  ],
+  "note": "Difference = matched minus frozen convergence date on the patches both fits accept. It measures the change between methods; the sky has no known date, so it is not an absolute bias."
+ }
+}

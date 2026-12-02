@@ -12,13 +12,14 @@ both. Headline numbers (all in `results/`):
 | Measurement | Result | File |
 |---|---|---|
 | Blinded patch fit, 146 patches | 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE | `results/crab_blind_age_results_unblinded.json` |
-| Bias of the blinded fit (post-unblinding): translation-only matching ignored the 2.7% growth inside each patch | 7.7 ± 1.9 yr early (paired, 20″ patches) | `results/crab_robustness.json` |
-| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.6 (stat) CE, about ±5 yr systematic** | `results/crab_robustness.json` |
-| Whole-image warp fit (post-unblinding) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE | `results/crab_extended_global.json` |
-| Dates by position angle vs Martin et al. 2025 (digitised) | r = 0.87 | `results/crab_robustness.json` |
-| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 kpc at the blinded date if as deep as wide; 1.55–2.18 for other shapes and weightings; consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
+| Shift between methods (post-unblinding): the blinded matching was translation-only and ignored the 2.7% growth inside each patch | the date moves 7.7 ± 1.9 yr later on the 143 20″ patches both methods accept (± 1.3 yr resampling whole pointings); a difference between methods, not an absolute bias | `results/crab_robustness.json`, `results/crab_final_checks.json` |
+| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.7 (stat) CE, about ±5 yr systematic (adopted from the whole-image analysis)** | `results/crab_robustness.json` |
+| Whole-image warp fit (post-unblinding; three filters plus 1994–95 imaging) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE; largest systematic term the 4.3 yr spread between filters; 1108.2 CE in F673N alone | `results/crab_extended_global.json` |
+| Dates by position angle vs Martin et al. 2025 (digitised) | east and west sectors early, as Martin et al. find; eight-sector r = 0.87 about our centre but 0.10 about Martin et al.'s, so the full pattern is not robust | `results/crab_robustness.json`, `results/crab_final_checks.json` |
+| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 kpc at the blinded date if as deep as wide (light-weighted); 1.55–2.18 with the major or minor width; count weighting 1.61 (1.39–1.98); consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
 | Pulsar trace-back | depends on the adopted centre (1104 vs 1179 CE with the VLBI motion), so it cannot test 1054 | `results/crab_blind_age.json`, `results/crab_extended_*.json` |
 | Exploratory re-imaging (not blind) | fine-structure correlation 0.945 (0.181 unmoved) | `results/crab_epoch_reimaging.json` |
+| Rewind curve (not blind; the social figure) | correlation against years rewound: 0.181 unmoved, 0.945 at Hubble's epoch; any convergence date 1071–1146 CE gives 0.938–0.947, so the curve does not pin the rate | `results/rewind_curve.json`, `results/rewind_curve.png` |
 
 The protocol, its amendment, the frozen code and the unblinded results were committed to a private git repository in
 that order on 1 December 2026. [`PROVENANCE.md`](PROVENANCE.md) lists those commits, their timestamps and what each
@@ -40,7 +41,10 @@ tools/
     crab_robustness.py         post-unblinding referee checks (NOT blind): PA sectors vs Martin+2025, clipping/loss,
                                patch-position bias (analytic, ODR/SIMEX, injection-recovery) and a magnification-matched
                                remeasurement (-> results/crab_robustness.{json,png,pdf})
+    crab_final_checks.py       post-unblinding checks added after the final outside review (NOT blind): the sector
+                               dates' sensitivity to the centre, and a whole-pointing bootstrap of the paired shift
     crab_note_figure.py        Figure 1 of the note (PNG + vector PDF)
+    fig_rewind_curve.py        the rewind curve: fine-structure correlation against years rewound (not blind)
     crab_extended.py           extended analysis (designed after unblinding, NOT blind)
     crab_vs_literature.py      comparison with published convergence dates (NOT blind)
     crab_round2_*.py           Round 2: knot tracking, errors-in-variables fit, exposure-split null, plate (NOT blind)
@@ -183,8 +187,11 @@ python -I tools/paper/crab_resampling_control.py --run REIMAGE --model MODEL --s
                                                                                  # -> results/crab_resampling_control.json
 python -I tools/paper/crab_robustness.py --work BLIND --gaia GAIA/gaia.csv      # NOT blind; -> results/crab_robustness.{json,png,pdf}
                                                                                  # (needs the HST images named in BLIND/registrations.json; ~10 min)
+python -I tools/paper/crab_final_checks.py --work BLIND --cache ROBUST          # NOT blind; -> results/crab_final_checks.json
+                                                                                 # (ROBUST: crab_robustness.py's cache, default BLIND/../robustness; ~10 s)
 python -I tools/paper/crab_note_figure.py --blind BLIND                          # -> results/crab_note_figure.{png,pdf,json}
-                                                                                 # (reads results/crab_robustness.json; --reimage is no longer used)
+                                                                                 # (reads results/crab_robustness.json and crab_final_checks.json)
+python -I tools/paper/fig_rewind_curve.py --run REIMAGE --model MODEL --svo SVO  # -> results/rewind_curve{.png,_wide.png,.json}
 ```
 
 **6. Extended analysis (NOT blind; `docs/research/2026-12-01-crab-extended-analysis.md`).** It finds the Hubble images
@@ -226,15 +233,16 @@ mosaic from the blind run's work folder.)
 
 The analysis code is unchanged except:
 
-- every output path `docs/research/figures/` became `results/` (9 scripts; path strings and docstrings only);
+- every output path `docs/research/figures/` (and, in `fig_rewind_curve.py`, `docs/paper/figures/social/`) became
+  `results/` (path strings and docstrings only);
 - `tools/paper/crab_extended.py`: the default download folder was a path on the author's machine; it is now
   `$CRAB_SCRATCH`, defaulting to `./data`;
 - `tools/crab_sitelle2022.py`: the default output folder and the colour photograph pointed into the private
   repository; they are now `build/` and `$CRAB_PHOTO`, and two docstring sentences about how the display file is used
   elsewhere were shortened.
 
-The archived results are unchanged except `results/crab_resampling_control.json`, whose two `inputs` paths (local
-folders on the author's machine) now read `<local scratch>/...`. The documents are unchanged except three
+The archived results are unchanged except `results/crab_resampling_control.json` and `results/rewind_curve.json`,
+whose two `inputs` paths each (local folders on the author's machine) now read `<local scratch>/...`. The documents are unchanged except three
 non-scientific edits: a private draft link in `docs/paper/short-form-rnaas.md`, a local scratch path in
 `docs/research/2026-12-02-crab-round2.md`, and a comment in `docs/paper/rnaas/crab_note.tex`. The original bytes of
 every file are in the `provenance-history` branch if it is published (see `PROVENANCE.md`).

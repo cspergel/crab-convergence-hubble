@@ -135,10 +135,11 @@ def main():
     bx.set_xlabel("convergence date (CE)")
     bx.text(1169, yl_ + 0.98,"thick: statistical\nthin: stat. ⊕ syst.\npublished: as quoted", ha="right",
             va="center", fontsize=7, color=MUTE, linespacing=1.15)
-    fig.text(0.455, 0.958, "(b) When the filaments met", ha="left", va="bottom", fontsize=8, color=INK, fontweight="bold")
+    fig.text(0.455, 0.958, "(b) Filament convergence dates", ha="left", va="bottom", fontsize=8, color=INK, fontweight="bold")
 
     # ---------------- (c) position-angle sectors
     S = RB["sectors"]
+    FC = json.loads((FIG / "crab_final_checks.json").read_text())["matched_sector_centre_sensitivity"]
     cx_ = fig.add_axes([0.085, 0.10, 0.455, 0.32]); tidy(cx_)
     mw = S["martin2025"]["wedges"]; pa_m = np.array([w["pa_deg"] for w in mw]); t_m = np.array([w["t_conv"] for w in mw])
     o = np.argsort(pa_m); pa_m, t_m = pa_m[o], t_m[o]
@@ -150,12 +151,14 @@ def main():
         sec = S[key]["pa_sectors"]
         cx_.errorbar(np.array([x["pa_centre_deg"] for x in sec]) + dx, [x["t_conv"] for x in sec], yerr=[x["sd"] for x in sec],
                      fmt=mk, ms=3.4 if mk == "o" else 3.2, color=col, mfc=col, mew=0.8, elinewidth=0.9, capsize=0, alpha=al,
-                     zorder=4 if al == 1 else 3, label=lab + ", 45° sectors")
+                     zorder=4 if al == 1 else 3, label=lab + ", 45° sectors" + ("" if al < 1 else
+                     f"; r = {FC['own_centre']['correlation_with_martin']:.2f} with Martin\n(r = "
+                     f"{FC['martin_centre']['correlation_with_martin']:.2f} if sectors are taken about Martin et al.'s centre)"))
     cx_.axvspan(67.5, 112.5, color=GRID, alpha=0.5, lw=0, zorder=0); cx_.axvspan(247.5, 292.5, color=GRID, alpha=0.5, lw=0, zorder=0)
     cx_.text(90, 1072.5, "E bay", ha="center", fontsize=7, color=MUTE); cx_.text(270, 1072.5, "W bay", ha="center", fontsize=7, color=MUTE)
     cx_.set_xlim(-22, 382); cx_.set_xticks(range(0, 361, 45))
     cx_.set_xticklabels(["N", "45", "E", "135", "S", "225", "W", "315", "N"])
-    cx_.set_ylim(1068, 1146); cx_.set_xlabel("position angle about the expansion centre (°, east of north)")
+    cx_.set_ylim(1068, 1156); cx_.set_xlabel("position angle about the expansion centre (°, east of north)")
     cx_.set_ylabel("convergence date (CE)")
     cx_.legend(loc="upper left", frameon=False, handlelength=1.5, borderaxespad=0.1, ncol=1, labelspacing=0.3)
     title(cx_, "c", "Date by position angle")
@@ -196,6 +199,7 @@ def main():
             magnification_matched={k: dict(t_conv=v["weighted"]["t_conv"], sd_stat=v["weighted"]["sd"], n=v["weighted"]["n"],
                                            n_all=v["weighted"]["n_all"]) for k, v in MM.items()},
             paired_shift_from_blind=RB["magnification_matched"]["paired_with_frozen"],
+            final_checks="results/crab_final_checks.json (sector centre sensitivity; pointing bootstrap of the paired shift)",
             warp_fit=dict(t_conv=G["t_conv"], sd_stat=G["t_conv_sd"], sys=G["t_conv_sys"], total=G["t_conv_err"],
                           source="results/crab_extended_global.json")),
         sectors=dict(blind=S["primary_centre"]["pa_sectors"], magnification_matched=S["magnification_matched_20"]["pa_sectors"],

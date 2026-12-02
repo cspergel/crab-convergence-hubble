@@ -83,12 +83,13 @@
     "difference_sd": 8.083851839537097
    }
   },
+  "final_checks": "docs/research/figures/crab_final_checks.json (sector centre sensitivity; pointing bootstrap of the paired shift)",
   "warp_fit": {
    "t_conv": 1108.2629388811208,
    "sd_stat": 0.7520806598478165,
    "sys": 5.086697800445305,
    "total": 5.141995705168591,
-   "source": "results/crab_extended_global.json"
+   "source": "docs/research/figures/crab_extended_global.json"
   }
  },
  "sectors": {
