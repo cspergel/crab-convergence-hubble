@@ -1,0 +1,15 @@
+# local data, work folders and environments (raw archive data are never committed)
+data/
+build/
+work/
+*.fits
+*.fits.gz
+*.hdf5
+*.npz
+*.npy
+gaia*.csv
+sealed*.json
+.venv/
+__pycache__/
+*.pyc
+.env

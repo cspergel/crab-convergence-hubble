@@ -1,0 +1,39 @@
+{
+ "statistic": "Pearson r of hpass(model, ~stars) vs hpass(Hubble mosaic, v) over v = eroded(12) Hubble coverage & ~stars (crab_epoch_reimaging.run score(); HPS = 6.0 px)",
+ "r": {
+  "direct_unmoved": 0.180685420669446,
+  "bilinear_unmoved": 0.18068542063323995,
+  "propagated": 0.9454878578703388,
+  "bilinear_s1_exact": 0.18068542063301601,
+  "unmoved_with_propagated_subpixel_spread": 0.15957153251750075,
+  "unmoved_with_propagated_spread_zero_mean": 0.17957262597462026,
+  "unmoved_half_pixel_spread": 0.17589282804653894,
+  "propagated_nearest_pixel": 0.8607081610814034
+ },
+ "archived": {
+  "a_propagated": 0.9454878579446954,
+  "b_unmoved": 0.18068542024284254
+ },
+ "reproduces_archive": {
+  "direct_unmoved": true,
+  "propagated": true
+ },
+ "round_trip_offset_px": {
+  "median_abs_dx": 6.400568963726982e-11,
+  "median_abs_dy": 1.198259269585833e-10,
+  "p99_max_abs": 2.66361439571482e-09,
+  "max_abs": 3.631566869444214e-08,
+  "light_fraction_offset_gt_0_01px": 0.0
+ },
+ "bilinear_s1_vs_direct": {
+  "max_abs_pixel_diff_over_max": 2.865604348258542e-10,
+  "total_flux_ratio": 1.0
+ },
+ "epoch": 2000.3542982497027,
+ "e_propagated": 0.0010899364316374976,
+ "inputs": {
+  "run": "<local scratch>/crabep_run",
+  "model": "<local scratch>/crab2022/full/crab2022_points.npz"
+ },
+ "script": "tools/paper/crab_resampling_control.py"
+}

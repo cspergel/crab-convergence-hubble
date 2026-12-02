@@ -1,0 +1,89 @@
+{
+ "state": "EXTENDED (not blind)",
+ "expansion": {
+  "source": "extended global fit",
+  "t_conv": 1108.2629388811208,
+  "t_err": 5.141995705168591,
+  "centre": [
+   9.330363609588856,
+   -2.3466519559095413
+  ],
+  "centre_cov": [
+   [
+    0.5346076605627572,
+    -0.0006990196737691593
+   ],
+   [
+    -0.0006990196737691575,
+    0.5512090645074775
+   ]
+  ],
+  "centre_cov_stat": [
+   [
+    0.0076121142197289856,
+    -0.0006990196737691593
+   ],
+   [
+    -0.0006990196737691575,
+    0.01334831456803962
+   ]
+  ],
+  "centre_sys": {
+   "terms": {
+    "high_pass": [
+     0.047289769667866466,
+     0.021378986997163896
+    ],
+    "synchrotron_cut": [
+     0.5220242431582722,
+     0.3615890488332114
+    ],
+    "loss": [
+     0.033554298113564585,
+     0.002827284980644773
+    ],
+    "same_sky_epochs": [
+     0.11489694513045556,
+     0.06703086451507767
+    ],
+    "line_spread": [
+     0.1252653146310876,
+     0.6262332188751601
+    ],
+    "method_vs_blind_patch_centre": [
+     0.4714141656876585,
+     0.09993935089623962
+    ]
+   },
+   "total": [
+    0.7259445890307525,
+    0.7333899030798269
+   ]
+  },
+  "t_mid": 2011.72730836849
+ },
+ "t_obs": 2011.72730836849,
+ "t_explosion": 1054.5,
+ "definition": "R ~ (t - 1054)^m: the convergence date measured at t is t - (t - 1054)/m, so m = (t - 1054)/(t - T_conv); m is also the filaments' present speed over their mean speed since 1054 (v / v_h)",
+ "m": 1.0595075364307132,
+ "m_sd": 0.006024084592656801,
+ "m_16_84": [
+  1.053537708319357,
+  1.0655004733066795
+ ],
+ "velocity_gain_percent": 5.950753643071316,
+ "velocity_gain_sd_percent": 0.6024084592656801,
+ "compare": {
+  "bietenholz_nugent_2015_filaments": {
+   "m": 1.04,
+   "sd": 0.039
+  },
+  "martin_2025_v_over_vh": {
+   "m": 1.06
+  },
+  "theory_constant_wind_power": {
+   "m": 1.2,
+   "note": "Chevalier 1977: the PWN's swept-up shell, R ~ t^(6/5)"
+  }
+ }
+}

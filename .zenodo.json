@@ -1,0 +1,15 @@
+{
+  "title": "Code and results for: The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Spergel, Craig", "affiliation": "Spergel Health AI, LLC"}
+  ],
+  "description": "Analysis code, archived results, the committed protocol and the note text behind the Research Note of the AAS \"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging\". The filament convergence date, 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE, is measured from Gaia-registered Hubble [S II] images 24 years apart (HST programs 8222 and 17500) under a protocol committed before the measurement with the expansion and distance scales masked. Combined with CFHT SITELLE 2022 velocities, the expansion-parallax distance is 1.81 ± 0.24 kpc. A two-epoch pulsar trace-back failed its pre-registered test; a separately specified 97-image follow-up passes. Code is MIT-licensed; text, figures and results are CC BY 4.0. No raw archive data are included. AI use: the code, figures and text were prepared with extensive assistance from Anthropic's Claude (Claude Code) under the author's direction, and reviewed with OpenAI's ChatGPT; the author is responsible for the content.",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["Crab Nebula", "supernova remnants", "proper motions", "Hubble Space Telescope", "expansion parallax", "pulsar", "blind analysis", "SITELLE"],
+  "related_identifiers": [
+    {"identifier": "10.3847/2515-5172/XXXXXX", "relation": "isSupplementTo", "resource_type": "publication-article", "scheme": "doi"}
+  ],
+  "notes": "Text, figures and results (docs/, results/) are licensed CC BY 4.0; code (tools/) MIT. Replace the related identifier placeholder with the RNAAS DOI on publication."
+}

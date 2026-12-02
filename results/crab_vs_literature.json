@@ -1,0 +1,631 @@
+{
+ "note": "blind = pre-registered and unblinded once; extended = designed after unblinding (not blind)",
+ "table": {
+  "convergence": [
+   {
+    "value": 1172,
+    "minus": null,
+    "plus": null,
+    "label": "Duncan 1939",
+    "method": "early plates",
+    "reference": "Duncan 1939 (via Martin+2025 Table 5)",
+    "checked": "secondary",
+    "kind": "lit"
+   },
+   {
+    "value": 1140,
+    "minus": 15,
+    "plus": 15,
+    "label": "Trimble 1968",
+    "method": "132 filaments, closest approach",
+    "reference": "Trimble 1968, AJ 73, 535",
+    "checked": "abstract (date); error via Martin+2025",
+    "kind": "lit"
+   },
+   {
+    "value": 1120,
+    "minus": 7,
+    "plus": 7,
+    "label": "Wyckoff & Murray 1977",
+    "method": "re-fit of Trimble's plates",
+    "reference": "Wyckoff & Murray 1977, MNRAS 180, 717 (via Martin+2025 Table 5)",
+    "checked": "secondary",
+    "kind": "lit"
+   },
+   {
+    "value": 1130,
+    "minus": 16,
+    "plus": 16,
+    "label": "Nugent 1998",
+    "method": "50 filaments, plates 1939-1992",
+    "reference": "Nugent 1998, PASP 110, 831",
+    "checked": "secondary (BN15, Martin+2025)",
+    "kind": "lit"
+   },
+   {
+    "value": 1091,
+    "minus": 34,
+    "plus": 34,
+    "label": "Bietenholz & Nugent 2015",
+    "method": "Bayesian re-analysis of Nugent's data",
+    "reference": "Bietenholz & Nugent 2015, MNRAS 454, 2416 (arXiv:1509.04687)",
+    "checked": "abstract",
+    "kind": "lit"
+   },
+   {
+    "value": 1140.5,
+    "minus": 1.4,
+    "plus": 1.4,
+    "label": "Martin+2025 (closest approach)",
+    "method": "CFHT 2007-2019, 19,974 vectors",
+    "reference": "Martin et al. 2025, MNRAS 544 (arXiv:2502.19632)",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 1105.5,
+    "minus": 0.5,
+    "plus": 0.5,
+    "label": "Martin+2025 (fit)",
+    "method": "CFHT 2007-2019, 19,974 vectors",
+    "reference": "Martin et al. 2025, MNRAS 544 (arXiv:2502.19632)",
+    "checked": "abstract",
+    "kind": "lit"
+   },
+   {
+    "value": 1055,
+    "minus": 24,
+    "plus": 24,
+    "label": "Rudie+2008 (northern jet)",
+    "method": "jet knots, KPNO 1988 vs Subaru 2005",
+    "reference": "Rudie, Fesen & Yamada 2008, MNRAS 384, 1200 (arXiv:0801.0893)",
+    "checked": "abstract",
+    "kind": "lit_other"
+   },
+   {
+    "value": 1255,
+    "minus": 27,
+    "plus": 27,
+    "label": "Bietenholz & Nugent 2015 (radio nebula)",
+    "method": "VLA 1982-2012, synchrotron nebula",
+    "reference": "Bietenholz & Nugent 2015",
+    "checked": "abstract",
+    "kind": "lit_other"
+   },
+   {
+    "value": 1099.5742652808642,
+    "minus": 8.263974703196736,
+    "plus": 8.263974703196736,
+    "label": "this work, BLIND",
+    "method": "HST 2000 vs 2024 [S II], patches",
+    "reference": "blind protocol",
+    "checked": "this work",
+    "kind": "blind"
+   },
+   {
+    "value": 1127.1,
+    "minus": 2.3,
+    "plus": 2.3,
+    "label": "this work, model re-imaging (superseded)",
+    "method": "SITELLE model vs WFPC2, stat only",
+    "reference": "4ad6277",
+    "checked": "this work",
+    "kind": "superseded"
+   },
+   {
+    "value": 1108.2629388811208,
+    "minus": 5.141995705168591,
+    "plus": 5.141995705168591,
+    "label": "this work, EXTENDED",
+    "method": "warp fit, 3 lines, 1994-2024",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   },
+   {
+    "value": 1061.531785287725,
+    "minus": 7.733977418197047,
+    "plus": 7.733977418197047,
+    "label": "this work, 1951 plate (fails consistency)",
+    "method": "POSS-I E 1951 vs HST 2024",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "failed"
+   }
+  ],
+  "pulsar": [
+   {
+    "value": 1067,
+    "minus": 138,
+    "plus": 138,
+    "label": "Kaplan+2008 (Trimble centre)",
+    "method": "HST pulsar motion 1995-2005",
+    "reference": "Kaplan et al. 2008, ApJ 677, 1201 (arXiv:0801.1142)",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 1114,
+    "minus": 78,
+    "plus": 78,
+    "label": "Kaplan+2008 (W&M centre)",
+    "method": "HST pulsar motion 1995-2005",
+    "reference": "Kaplan et al. 2008",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 947,
+    "minus": 138,
+    "plus": 138,
+    "label": "Kaplan+2008 (Nugent centre)",
+    "method": "HST pulsar motion 1995-2005",
+    "reference": "Kaplan et al. 2008",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 1128.7379038025392,
+    "minus": 38.28541174605321,
+    "plus": 38.28541174605321,
+    "label": "this work, BLIND (failed its test)",
+    "method": "own motion, 2000 vs 2024",
+    "reference": "blind protocol",
+    "checked": "this work",
+    "kind": "failed"
+   },
+   {
+    "value": 1111.1852330855347,
+    "minus": 60.170099586638976,
+    "plus": 60.170099586638976,
+    "label": "this work, Follow-up A",
+    "method": "own motion, 97 images 1994-2024",
+    "reference": "Follow-up A",
+    "checked": "this work",
+    "kind": "blind"
+   },
+   {
+    "value": 1178.9833392941468,
+    "minus": 65.66847586082679,
+    "plus": 65.66847586082679,
+    "label": "this work, EXTENDED (VLBI motion)",
+    "method": "our centre + VLBI (Lin et al. 2023)",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   },
+   {
+    "value": 1186.2347497450528,
+    "minus": 66.01570860642819,
+    "plus": 66.01570860642819,
+    "label": "this work, EXTENDED (Gaia motion)",
+    "method": "our centre + Gaia DR3",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   }
+  ],
+  "distance": [
+   {
+    "value": 2.02,
+    "minus": null,
+    "plus": null,
+    "label": "Trimble 1968",
+    "method": "proper motions + radial velocities + other data",
+    "reference": "Trimble 1968, AJ 73, 535",
+    "checked": "abstract",
+    "kind": "lit"
+   },
+   {
+    "value": 2.0,
+    "minus": 0.5,
+    "plus": 0.5,
+    "label": "Trimble 1973 (review)",
+    "method": "12 methods; commonly quoted",
+    "reference": "Trimble 1973, PASP 85, 579",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 3.37,
+    "minus": 0.97,
+    "plus": 4.04,
+    "label": "Gaia DR2",
+    "method": "parallax 0.27 +- 0.12 mas",
+    "reference": "Fraser & Boubert 2019, ApJ (arXiv:1811.12272)",
+    "checked": "abstract-level search",
+    "kind": "lit"
+   },
+   {
+    "value": 2.08,
+    "minus": 0.45,
+    "plus": 0.78,
+    "label": "Gaia EDR3/DR3",
+    "method": "parallax 0.51 +- 0.08 mas",
+    "reference": "Antoniadis 2021, RNAAS (arXiv:2012.06335)",
+    "checked": "secondary (Lin+2023)",
+    "kind": "lit"
+   },
+   {
+    "value": 1.9,
+    "minus": 0.18,
+    "plus": 0.22,
+    "label": "VLBI (EVN)",
+    "method": "parallax 0.53 +- 0.06 mas",
+    "reference": "Lin et al. 2023, ApJ 952, 161 (arXiv:2306.01617)",
+    "checked": "abstract",
+    "kind": "lit"
+   },
+   {
+    "value": 1.7,
+    "minus": null,
+    "plus": null,
+    "label": "NE2001 (DM model)",
+    "method": "dispersion measure, Galactic model",
+    "reference": "via Lin et al. 2023",
+    "checked": "secondary",
+    "kind": "model"
+   },
+   {
+    "value": 1.3,
+    "minus": null,
+    "plus": null,
+    "label": "YMW16 (DM model)",
+    "method": "dispersion measure, Galactic model",
+    "reference": "via Lin et al. 2023",
+    "checked": "secondary",
+    "kind": "model"
+   },
+   {
+    "value": 1.813587829124765,
+    "minus": 0.24142186386887507,
+    "plus": 0.24142186386887507,
+    "label": "this work, BLIND",
+    "method": "expansion parallax, isotropic",
+    "reference": "blind protocol",
+    "checked": "this work",
+    "kind": "blind"
+   },
+   {
+    "value": 1.8183923837128773,
+    "minus": 0.3013260890089211,
+    "plus": 0.3013260890089211,
+    "label": "this work, EXTENDED (isotropic)",
+    "method": "trimmed moments",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   },
+   {
+    "value": 2.101546978122425,
+    "minus": 0.2992557886731268,
+    "plus": 0.2992557886731268,
+    "label": "this work, EXTENDED (prolate)",
+    "method": "depth = sky minor axis",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   },
+   {
+    "value": 1.6262908946082422,
+    "minus": 0.2992557886731268,
+    "plus": 0.2992557886731268,
+    "label": "this work, EXTENDED (oblate)",
+    "method": "depth = sky major axis",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   }
+  ],
+  "accel": [
+   {
+    "value": 1.04,
+    "minus": 0.039,
+    "plus": 0.039,
+    "label": "Bietenholz & Nugent 2015 (filaments)",
+    "method": "R ~ t^m from the convergence date and 1054",
+    "reference": "Bietenholz & Nugent 2015",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 1.06,
+    "minus": null,
+    "plus": null,
+    "label": "Martin+2025",
+    "method": "mean v / v_h",
+    "reference": "Martin et al. 2025",
+    "checked": "notes",
+    "kind": "lit"
+   },
+   {
+    "value": 1.264,
+    "minus": 0.049,
+    "plus": 0.049,
+    "label": "Bietenholz & Nugent 2015 (radio nebula)",
+    "method": "synchrotron nebula, not filaments",
+    "reference": "Bietenholz & Nugent 2015",
+    "checked": "notes",
+    "kind": "lit_other"
+   },
+   {
+    "value": 1.2,
+    "minus": null,
+    "plus": null,
+    "label": "theory: constant wind power",
+    "method": "the wind's swept-up shell, R ~ t^(6/5)",
+    "reference": "Chevalier 1977; Yang & Chevalier 2015",
+    "checked": "notes",
+    "kind": "model"
+   },
+   {
+    "value": 1.0595075364307132,
+    "minus": 0.006024084592656801,
+    "plus": 0.006024084592656801,
+    "label": "this work, EXTENDED",
+    "method": "convergence date vs SN 1054",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   },
+   {
+    "value": 0.9871078599292717,
+    "minus": 0.06738485044901434,
+    "plus": 0.06738485044901434,
+    "label": "this work, Follow-up A (pulsar clock)",
+    "method": "pulsar age vs convergence date",
+    "reference": "Follow-up A",
+    "checked": "this work",
+    "kind": "blind"
+   },
+   {
+    "value": 0.9217230885893671,
+    "minus": 0.07287424712701018,
+    "plus": 0.07287424712701018,
+    "label": "this work, EXTENDED (pulsar clock, VLBI motion)",
+    "method": "pulsar age vs convergence date",
+    "reference": "extended",
+    "checked": "this work",
+    "kind": "extended"
+   }
+  ]
+ },
+ "epoch_correction": {
+  "t_ref": 2011.72730836849,
+  "m": 1.0595075364307132,
+  "m_sd": 0.006024084592656801,
+  "model": "R ~ (t - 1054.5)^m with our extended m; the same m for every study (model-dependent)",
+  "rows": [
+   {
+    "label": "Duncan 1939",
+    "kind": "lit",
+    "published": 1172,
+    "err": null,
+    "t_eff": 1923.5,
+    "t_eff_source": "Mt Wilson plates 1909-1938 (NRAO history; Baade 1942)",
+    "shift": 4.955311393639172,
+    "shift_err": 0.6527308976617686,
+    "corrected": 1176.9553113936392,
+    "corrected_err": null
+   },
+   {
+    "label": "Trimble 1968",
+    "kind": "lit",
+    "published": 1140,
+    "err": 15,
+    "t_eff": 1951.5,
+    "t_eff_source": "two plate pairs 1939-1953 and 1950-1964 (as described by Martin+2025)",
+    "shift": 3.382683580463695,
+    "shift_err": 0.4281636837903323,
+    "corrected": 1143.3826835804637,
+    "corrected_err": 15.00610956044627
+   },
+   {
+    "label": "Wyckoff & Murray 1977",
+    "kind": "lit",
+    "published": 1120,
+    "err": 7,
+    "t_eff": 1951.5,
+    "t_eff_source": "re-fit of Trimble's plates (assumed the same epoch)",
+    "shift": 3.382683580463695,
+    "shift_err": 0.553489967697328,
+    "corrected": 1123.3826835804637,
+    "corrected_err": 7.021848128829161
+   },
+   {
+    "label": "Nugent 1998",
+    "kind": "lit",
+    "published": 1130,
+    "err": 16,
+    "t_eff": 1966.75,
+    "t_eff_source": "plates 1939, 1960, 1976, 1992",
+    "shift": 2.52616307507348,
+    "shift_err": 0.370298661506218,
+    "corrected": 1132.5261630750736,
+    "corrected_err": 16.004284460690933
+   },
+   {
+    "label": "Bietenholz & Nugent 2015",
+    "kind": "lit",
+    "published": 1091,
+    "err": 34,
+    "t_eff": 1966.75,
+    "t_eff_source": "Nugent's plates re-analysed",
+    "shift": 2.52616307507348,
+    "shift_err": 0.370298661506218,
+    "corrected": 1093.5261630750736,
+    "corrected_err": 34.002016426952
+   },
+   {
+    "label": "Martin+2025 (closest approach)",
+    "kind": "lit",
+    "published": 1140.5,
+    "err": 1.4,
+    "t_eff": 2014.0,
+    "t_eff_source": "CFHT 2007, 2016, 2019",
+    "shift": -0.12764635966013732,
+    "shift_err": 0.11299071132352057,
+    "corrected": 1140.37235364034,
+    "corrected_err": 1.404552206521849
+   },
+   {
+    "label": "Martin+2025 (fit)",
+    "kind": "lit",
+    "published": 1105.5,
+    "err": 0.5,
+    "t_eff": 2014.0,
+    "t_eff_source": "CFHT 2007, 2016, 2019",
+    "shift": -0.12764635966013732,
+    "shift_err": 0.11299071132352057,
+    "corrected": 1105.37235364034,
+    "corrected_err": 0.5126079406772736
+   },
+   {
+    "label": "Rudie+2008 (northern jet)",
+    "kind": "lit_other",
+    "published": 1055,
+    "err": 24,
+    "t_eff": 1996.5,
+    "t_eff_source": "KPNO 1988 and Subaru 2005",
+    "shift": 0.8552460235745357,
+    "shift_err": 0.13890870496382254,
+    "corrected": 1055.8552460235746,
+    "corrected_err": 24.000401988889994
+   },
+   {
+    "label": "this work, BLIND",
+    "kind": "blind",
+    "published": 1099.5742652808642,
+    "err": 8.263974703196736,
+    "t_eff": 2012.177194479444,
+    "t_eff_source": "pair mid-epoch",
+    "shift": -0.02526797895885101,
+    "shift_err": 0.0024142683829628483,
+    "corrected": 1099.5489973019053,
+    "corrected_err": 8.263975055853411
+   },
+   {
+    "label": "this work, EXTENDED",
+    "kind": "extended",
+    "published": 1108.2629388811208,
+    "err": 5.141995705168591,
+    "t_eff": 2011.72730836849,
+    "t_eff_source": "pair mid-epoch",
+    "shift": 0.0,
+    "shift_err": 0.0,
+    "corrected": 1108.2629388811208,
+    "corrected_err": 5.141995705168591
+   }
+  ],
+  "chi2": {
+   "independent literature (Trimble, Nugent, Martin fit) | Martin's quoted error": {
+    "published": {
+     "n": 3,
+     "mean": 1105.5621294086563,
+     "mean_err": 0.4994788973745723,
+     "chi2": 7.619254074609864,
+     "dof": 2,
+     "p": 0.022156440942162323
+    },
+    "corrected": {
+     "n": 3,
+     "mean": 1105.4444066294259,
+     "mean_err": 0.5120468435652098,
+     "chi2": 9.274889917716404,
+     "dof": 2,
+     "p": 0.009682404993037567
+    }
+   },
+   "independent literature (Trimble, Nugent, Martin fit) | Martin with a 17.5 yr floor (half its two estimators' spread)": {
+    "published": {
+     "n": 3,
+     "mean": 1126.9440047993796,
+     "mean_err": 9.279433892748063,
+     "chi2": 2.2943875547795036,
+     "dof": 2,
+     "p": 0.3175265705466747
+    },
+    "corrected": {
+     "n": 3,
+     "mean": 1129.0475848192802,
+     "mean_err": 9.28177008592257,
+     "chi2": 2.7884992762380354,
+     "dof": 2,
+     "p": 0.2480190706183433
+    }
+   },
+   "all literature filament dates with errors | Martin's quoted error": {
+    "published": {
+     "n": 5,
+     "mean": 1105.6321243830757,
+     "mean_err": 0.49815872668195865,
+     "chi2": 12.037075501024079,
+     "dof": 4,
+     "p": 0.01707768135614236
+    },
+    "corrected": {
+     "n": 5,
+     "mean": 1105.5365814932015,
+     "mean_err": 0.5106332245696349,
+     "chi2": 15.891340097967431,
+     "dof": 4,
+     "p": 0.0031684891068054564
+    }
+   },
+   "all literature filament dates with errors | Martin with a 17.5 yr floor (half its two estimators' spread)": {
+    "published": {
+     "n": 5,
+     "mean": 1121.689339866412,
+     "mean_err": 5.514305546431359,
+     "chi2": 3.4880281461743383,
+     "dof": 4,
+     "p": 0.47970102459880937
+    },
+    "corrected": {
+     "n": 5,
+     "mean": 1124.6018066533868,
+     "mean_err": 5.525468748063744,
+     "chi2": 3.8833418558018638,
+     "dof": 4,
+     "p": 0.4220239701852099
+    }
+   },
+   "all literature + ours (blind, extended) | Martin's quoted error": {
+    "published": {
+     "n": 7,
+     "mean": 1105.6347694170147,
+     "mean_err": 0.49494714245755667,
+     "chi2": 12.836169096717077,
+     "dof": 6,
+     "p": 0.04571263468052112
+    },
+    "corrected": {
+     "n": 7,
+     "mean": 1105.5405530448163,
+     "mean_err": 0.5071759741597699,
+     "chi2": 16.69736437569938,
+     "dof": 6,
+     "p": 0.010462251211866884
+    }
+   },
+   "all literature + ours (blind, extended) | Martin with a 17.5 yr floor (half its two estimators' spread)": {
+    "published": {
+     "n": 7,
+     "mean": 1111.9456565934856,
+     "mean_err": 3.4229198367609364,
+     "chi2": 9.364293755142631,
+     "dof": 6,
+     "p": 0.15410311198692128
+    },
+    "corrected": {
+     "n": 7,
+     "mean": 1113.0455545507368,
+     "mean_err": 3.425584855726132,
+     "chi2": 11.789891663117025,
+     "dof": 6,
+     "p": 0.06682359219722789
+    }
+   }
+  }
+ }
+}

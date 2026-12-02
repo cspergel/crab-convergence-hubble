@@ -1,0 +1,18 @@
+{
+ "source": "tools/paper/crab_note_figure.py",
+ "reimage_epoch": 2000.3542982497027,
+ "fine_structure_correlation": {
+  "a": 0.9454878579446954,
+  "b": 0.18068542024284254,
+  "c": 0.9432423731614655,
+  "c'": 0.9465739509626103
+ },
+ "reimage_note": "exploratory model-based re-imaging (4ad6277), not blind; model moved back with t_conv 1105.5 (Martin et al. 2025)",
+ "n_fitted": 146,
+ "n_eligible": 168,
+ "n_clipped": 22,
+ "n_inner": 5,
+ "t_conv": 1099.5742652808642,
+ "t_conv_sd": 2.3166653166643463,
+ "t_conv_sys": 7.932612413678111
+}

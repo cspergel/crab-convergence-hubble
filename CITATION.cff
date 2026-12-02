@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the Research Note and this repository."
+title: "Code and results for: The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"
+type: software
+authors:
+  - family-names: Spergel
+    given-names: Craig
+    affiliation: "Spergel Health AI, LLC"
+date-released: 2026-12-02
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Crab Nebula
+  - supernova remnants
+  - proper motions
+  - Hubble Space Telescope
+  - expansion parallax
+  - pulsar
+  - blind analysis
+abstract: >-
+  Analysis code, archived results, the committed protocol and the note text behind the Research Note of the AAS
+  "The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging". The filament convergence date,
+  1099.6 +- 2.3 (stat) +- 7.9 (sys) CE, is measured from Gaia-registered Hubble [S II] images 24 years apart under a
+  protocol committed before the measurement with the expansion and distance scales masked; the expansion-parallax
+  distance with CFHT SITELLE 2022 velocities is 1.81 +- 0.24 kpc.
+preferred-citation:
+  type: article
+  title: "The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"
+  authors:
+    - family-names: Spergel
+      given-names: Craig
+  journal: "Research Notes of the AAS"
+  year: 2026
+  # doi: 10.3847/2515-5172/XXXXXX   (add on publication)
