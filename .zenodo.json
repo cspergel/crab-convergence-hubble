@@ -8,7 +8,7 @@
     }
   ],
   "description": "Analysis code, archived results, protocol and note text behind the Research Note of the AAS \"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging\". The convergence date (the year the filaments' present motions point back to at constant speed) is measured from Gaia-registered Hubble [S II] images 24 years apart (HST programs 8222 and 17500). A blinded patch fit gave 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE. After unblinding, simulated expanding images showed an early bias in translation-only matching; allowing for the 2.7% expansion within each patch moved the date 7.7 ± 1.9 yr later on the 143 patches both methods accept. The magnification-matched fit gives 1108.3 ± 1.7 (stat) CE, with an approximate ±5 yr systematic allowance from a robust whole-image fit (1108.3 ± 0.8 ± 5.1 CE); the date depends on method and filament selection. Code is MIT-licensed; text, figures and results are CC BY 4.0. No raw archive data are included. AI use: Anthropic's Claude (Claude Code) was used extensively under the author's direction to write and run the code and draft the text; OpenAI's ChatGPT was used for additional checks, which are not peer review. The author is responsible for the content.",
-  "license": "MIT",
+  "license": "mit",
   "access_right": "open",
   "keywords": [
     "Crab Nebula",
@@ -20,13 +20,5 @@
     "blind analysis",
     "SITELLE"
   ],
-  "related_identifiers": [
-    {
-      "identifier": "10.3847/2515-5172/XXXXXX",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-article",
-      "scheme": "doi"
-    }
-  ],
-  "notes": "Text, figures and results (docs/, results/) are licensed CC BY 4.0; code (tools/) MIT. Replace the related identifier placeholder with the RNAAS DOI on publication."
+  "notes": "Text, figures and results (docs/, results/) are licensed CC BY 4.0; code (tools/) MIT. The related RNAAS article will be linked in a later version once published."
 }
