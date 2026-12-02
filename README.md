@@ -6,17 +6,19 @@ Code, archived results and protocol for the Research Note of the AAS
 The note measures the date at which the Crab Nebula's [S II] filaments, run back at their present speeds, converge,
 from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2). The first
 measurement was blinded (protocol written after an exploratory look at the same images; expansion and distance scales
-masked until the code was frozen). Checks made after unblinding found that it is biased early, and the note reports
-both. Headline numbers (all in `results/`):
+masked until the code was frozen). After unblinding, simulated expanding images showed an early bias in translation-only
+matching, and remeasuring the real images with the expansion inside each patch removed gave a later date; the note
+reports both. Headline numbers (all in `results/`):
 
 | Measurement | Result | File |
 |---|---|---|
 | Blinded patch fit, 146 patches | 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE | `results/crab_blind_age_results_unblinded.json` |
 | Shift between methods (post-unblinding): the blinded matching was translation-only and ignored the 2.7% growth inside each patch | the date moves 7.7 ± 1.9 yr later on the 143 20″ patches both methods accept (± 1.3 yr resampling whole pointings); a difference between methods, not an absolute bias | `results/crab_robustness.json`, `results/crab_final_checks.json` |
-| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.7 (stat) CE, about ±5 yr systematic (adopted from the whole-image analysis)** | `results/crab_robustness.json` |
-| Whole-image warp fit (post-unblinding; three filters plus 1994–95 imaging) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE; largest systematic term the 4.3 yr spread between filters; 1108.2 CE in F673N alone | `results/crab_extended_global.json` |
+| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.7 (stat) CE, with an approximate, method-specific ±5 yr systematic allowance from the whole-image analysis.** Restarted from 1054–1150 CE, the iteration stays within 1107.2–1108.6 (mean 1107.9); the 40″ fit does not converge. The date depends on filament selection: knot tracking gives 1101–1112 across brightness quartiles | `results/crab_robustness.json`, `results/crab_convergence_checks.json` |
+| Whole-image warp fit (post-unblinding; three filters plus 1994–95 imaging) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE; largest systematic term the 4.3 yr spread between filters; 1108.2 CE in F673N alone; ordinary least squares gives 1115.3 and is excluded for its sensitivity to outliers | `results/crab_extended_global.json` |
 | Dates by position angle vs Martin et al. 2025 (digitised) | east and west sectors early, as Martin et al. find; eight-sector r = 0.87 about our centre but 0.10 about Martin et al.'s, so the full pattern is not robust | `results/crab_robustness.json`, `results/crab_final_checks.json` |
 | Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 kpc at the blinded date if as deep as wide (light-weighted); 1.55–2.18 with the major or minor width; count weighting 1.61 (1.39–1.98); consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
+| Blinded fit with the WFC3 pixel scale from the WCS determinant (post-unblinding) | 1101.5 CE (+1.9 yr); the matched 20″ date moves 0.03 yr | `results/crab_convergence_checks.json` |
 | Pulsar trace-back | depends on the adopted centre (1104 vs 1179 CE with the VLBI motion), so it cannot test 1054 | `results/crab_blind_age.json`, `results/crab_extended_*.json` |
 | Exploratory re-imaging (not blind) | fine-structure correlation 0.945 (0.181 unmoved) | `results/crab_epoch_reimaging.json` |
 | Rewind curve (not blind; the social figure) | correlation against years rewound: 0.181 unmoved, 0.945 at Hubble's epoch; any convergence date 1071–1146 CE gives 0.938–0.947, so the curve does not pin the rate | `results/rewind_curve.json`, `results/rewind_curve.png` |
@@ -24,6 +26,16 @@ both. Headline numbers (all in `results/`):
 The protocol, its amendment, the frozen code and the unblinded results were committed to a private git repository in
 that order on 1 December 2026. [`PROVENANCE.md`](PROVENANCE.md) lists those commits, their timestamps and what each
 contained, and explains what the record can and cannot show.
+
+## Notes on two archived labels
+
+Archived results are kept exactly as produced, so two labels inside them are corrected here instead:
+
+- `results/crab_vs_literature.json`, top-level note: "blind = pre-registered" means the protocol was committed in advance to
+  the author's private repository with the numerical scales masked; it was not registered in a public, independent registry.
+- `results/crab_robustness.json`, `magnification_matched.method`: "Iterated to convergence" holds under the stopping rule for
+  the 10″ and 20″ runs only. The 40″ run stopped at the iteration cap without converging, and the 20″ run keeps varying by
+  about 0.3 yr when iterated further (`results/crab_convergence_checks.json`).
 
 ## What is here
 
@@ -43,6 +55,8 @@ tools/
                                remeasurement (-> results/crab_robustness.{json,png,pdf})
     crab_final_checks.py       post-unblinding checks added after the final outside review (NOT blind): the sector
                                dates' sensitivity to the centre, and a whole-pointing bootstrap of the paired shift
+    crab_convergence_checks.py post-unblinding convergence tests (NOT blind): the 20″ correction from many starting dates
+                               and centres, a fixed sample, the determinant WFC3 pixel scale, and 40″ with more iterations
     crab_note_figure.py        Figure 1 of the note (PNG + vector PDF)
     fig_rewind_curve.py        the rewind curve: fine-structure correlation against years rewound (not blind)
     crab_extended.py           extended analysis (designed after unblinding, NOT blind)
@@ -113,6 +127,8 @@ WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 83.6331, 22.0145, 0.12
 ```
 
 A re-queried file may not reproduce the protocol's checksum (row order and formatting differ between services).
+`results/gaia_source_ids.txt` lists the exact source IDs used (1,071 stars) and the original file's SHA-256, so a re-query can
+be checked star by star.
 Gaia data are used only as the astrometric reference frame and are not redistributed (see `DATA-LICENSES.md`).
 
 **Filter curves (SVO Filter Profile Service, http://svo2.cab.inta-csic.es/theory/fps/).** VOTables for
@@ -189,6 +205,8 @@ python -I tools/paper/crab_robustness.py --work BLIND --gaia GAIA/gaia.csv      
                                                                                  # (needs the HST images named in BLIND/registrations.json; ~10 min)
 python -I tools/paper/crab_final_checks.py --work BLIND --cache ROBUST          # NOT blind; -> results/crab_final_checks.json
                                                                                  # (ROBUST: crab_robustness.py's cache, default BLIND/../robustness; ~10 s)
+python -I tools/paper/crab_convergence_checks.py --work BLIND --gaia GAIA/gaia.csv --cache ROBUST  # NOT blind; tens of minutes
+                                                                                 # -> results/crab_convergence_checks.json
 python -I tools/paper/crab_note_figure.py --blind BLIND                          # -> results/crab_note_figure.{png,pdf,json}
                                                                                  # (reads results/crab_robustness.json and crab_final_checks.json)
 python -I tools/paper/fig_rewind_curve.py --run REIMAGE --model MODEL --svo SVO  # -> results/rewind_curve{.png,_wide.png,.json}
@@ -251,7 +269,7 @@ every file are in the `provenance-history` branch if it is published (see `PROVE
 
 As stated in the note: the analysis and figure code, the figures and the text were prepared with extensive assistance
 from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under the
-author's direction; OpenAI's ChatGPT (Astra 6.2) reviewed and audited the manuscript and code. The author is responsible for the content.
+author's direction; OpenAI's ChatGPT was used for methodological, numerical, code and manuscript checks; these AI checks are not peer review. The author is responsible for the content.
 This repository was assembled the same way.
 
 ## Licences and citation
