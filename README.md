@@ -274,7 +274,7 @@ every file are in the `provenance-history` branch if it is published (see `PROVE
 
 As stated in the note: the analysis and figure code, the figures and the text were prepared with extensive assistance
 from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under the
-author's direction; OpenAI's ChatGPT was used for methodological, numerical, code and manuscript checks; these AI checks are not peer review. The author is responsible for the content.
+author's direction; OpenAI's ChatGPT and Google's Gemini were used for methodological, numerical, code and manuscript checks; these AI checks are not peer review. The author is responsible for the content.
 This repository was assembled the same way.
 
 ## Licences and citation
