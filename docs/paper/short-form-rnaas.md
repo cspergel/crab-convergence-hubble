@@ -36,7 +36,7 @@ Under homologous expansion, each SITELLE component's inferred depth is (v − v_
 
 Blinding did not protect against a method bias that later checks revealed. In these images, accounting for expansion within each patch moved the date 7.7 years later on matched patches; in the imposed-expansion simulation, it reduced the early bias to under 0.25 years.
 
-Protocol, code and results: https://github.com/cspergel/crab-convergence-hubble.
+Protocol, code and results: https://github.com/cspergel/crab-convergence-hubble, archived as Spergel (2026).
 
 ## Figure 1
 
@@ -59,6 +59,7 @@ Protocol, code and results: https://github.com/cspergel/crab-convergence-hubble.
 - Nugent, R. L. 1998, PASP, 110, 831, doi:10.1086/316199
 - Rodrigo, C., & Solano, E. 2020, XIV.0 Scientific Meeting of the Spanish Astronomical Society, 182 (2020sea..confE.182R)
 - Rodrigo, C., Solano, E., & Bayo, A. 2012, SVO Filter Profile Service Version 1.0, IVOA Working Draft, doi:10.5479/ADS/bib/2012ivoa.rept.1015R
+- Spergel, C. 2026, Code and results for: The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging, v1.0.0, Zenodo, doi:10.5281/zenodo.24760977
 - Trimble, V. 1968, AJ, 73, 535, doi:10.1086/110658
 - Wyckoff, S., & Murray, C. A. 1977, MNRAS, 180, 717, doi:10.1093/mnras/180.4.717
 

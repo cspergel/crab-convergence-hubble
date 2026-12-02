@@ -1,5 +1,7 @@
 # The Crab Nebula's filament convergence date from two decades of Hubble imaging
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760977.svg)](https://doi.org/10.5281/zenodo.24760977)
+
 Code, archived results and protocol for the Research Note of the AAS
 **"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"** (C. Spergel, 2026).
 
