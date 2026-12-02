@@ -113,7 +113,7 @@ def main():
         ("blinded patch fit, 20″", P["t_conv"], P["t_conv_sd"], math.hypot(P["t_conv_sd"], tsys), BLIND, "blind"),
         ("magnification-matched, 20″", MM["20.0"]["weighted"]["t_conv"], MM["20.0"]["weighted"]["sd"], None, MATCH, "after"),
         ("    same, 10″ patches", MM["10.0"]["weighted"]["t_conv"], MM["10.0"]["weighted"]["sd"], None, MATCH, "after"),
-        ("    same, 40″ patches", MM["40.0"]["weighted"]["t_conv"], MM["40.0"]["weighted"]["sd"], None, MATCH, "after"),
+        ("    same, 40″ (unstable)", MM["40.0"]["weighted"]["t_conv"], MM["40.0"]["weighted"]["sd"], None, MATCH, "after"),
         ("whole-image warp fit", G["t_conv"], G["t_conv_sd"], G["t_conv_err"], WARP, "after")]
     items += [(lab, d, None, e, LIT, "lit") for lab, d, e, _ in LITERATURE]
     n = len(items); ys = {}
@@ -123,7 +123,7 @@ def main():
         if tot is not None: bx.errorbar([x], [yv], xerr=[tot], fmt="none", ecolor=c, elinewidth=0.8, capsize=1.8, capthick=0.8)
         if st is not None: bx.errorbar([x], [yv], xerr=[st], fmt="none", ecolor=c, elinewidth=2.4, capsize=0)
         bx.plot([x], [yv], "o" if grp != "lit" else "s", ms=3.6 if grp != "lit" else 3.0, color=c,
-                mfc=c if grp != "lit" else "white", mew=0.9, zorder=4)
+                mfc=c if (grp != "lit" and "unstable" not in lab) else "white", mew=0.9, zorder=4)
         bx.text(-0.03, yv, lab, va="center", ha="right", fontsize=7, color=c, transform=bx.get_yaxis_transform())
     yb = ys["blinded patch fit, 20″"]; ya = ys["magnification-matched, 20″"]; yw = ys["whole-image warp fit"]; yl_ = ys[LITERATURE[0][0]]
     for y_, t_ in ((yb + 0.62, "blind"), (ya + 0.62, "after unblinding"), (yl_ + 0.62, "published")):
@@ -173,6 +173,7 @@ def main():
     dx_.text(44, G["t_conv"] + G["t_conv_err"] + 0.6, "whole-image warp fit", color=WARP, ha="right", va="bottom", fontsize=7)
     dx_.errorbar(sizes - 0.8, tb, yerr=sb, fmt="o-", ms=3.6, lw=0.6, color=BLIND, elinewidth=0.9, capsize=0, label="blinded patch fit")
     dx_.errorbar(sizes + 0.8, tm, yerr=sm, fmt="s-", ms=3.4, lw=0.6, color=MATCH, elinewidth=0.9, capsize=0, label="magnification-matched")
+    dx_.plot([sizes[-1] + 0.8], [tm[-1]], "s", ms=3.4, color=MATCH, mfc="white", mew=0.9, zorder=5)   # 40″: unstable final iterate (open)
     dx_.set_xlim(4, 46); dx_.set_xticks([10, 20, 40]); dx_.set_ylim(1078, 1118)
     dx_.set_xlabel("patch size (arcsec)"); dx_.set_ylabel("convergence date (CE)")
     dx_.legend(loc="lower left", frameon=False, handlelength=1.6, borderaxespad=0.1, labelspacing=0.3)

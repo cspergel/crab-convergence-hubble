@@ -4,8 +4,8 @@ Code, archived results and protocol for the Research Note of the AAS
 **"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"** (C. Spergel, 2026).
 
 The note measures the date at which the Crab Nebula's [S II] filaments, run back at their present speeds, converge,
-from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2). The first
-measurement was blinded (protocol written after an exploratory look at the same images; expansion and distance scales
+from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2). The protocol-based
+translation-only patch measurement was blinded (protocol written after an exploratory look at the same images; expansion and distance scales
 masked until the code was frozen). After unblinding, simulated expanding images showed an early bias in translation-only
 matching, and remeasuring the real images with the expansion inside each patch removed gave a later date; the note
 reports both. Headline numbers (all in `results/`):
@@ -14,11 +14,11 @@ reports both. Headline numbers (all in `results/`):
 |---|---|---|
 | Blinded patch fit, 146 patches | 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE | `results/crab_blind_age_results_unblinded.json` |
 | Shift between methods (post-unblinding): the blinded matching was translation-only and ignored the 2.7% growth inside each patch | the date moves 7.7 ± 1.9 yr later on the 143 20″ patches both methods accept (± 1.3 yr resampling whole pointings); a difference between methods, not an absolute bias | `results/crab_robustness.json`, `results/crab_final_checks.json` |
-| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.7 (stat) CE, with an approximate, method-specific ±5 yr systematic allowance from the whole-image analysis.** Restarted from 1054–1150 CE, the iteration stays within 1107.2–1108.6 (mean 1107.9); the 40″ fit does not converge. The date depends on filament selection: knot tracking gives 1101–1112 across brightness quartiles | `results/crab_robustness.json`, `results/crab_convergence_checks.json` |
+| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.7 (stat) CE, with an approximate, method-specific ±5 yr systematic allowance from the whole-image analysis.** This is the reproducible original stopped estimate. Restarted from 1054–1150 CE, later iterations stay within 1107.2–1108.6 (mean 1107.9, scatter 0.3 yr); the fixed 143-patch run gives a later-iteration mean of 1107.3 (scatter 0.2 yr); the 40″ fit does not converge. The date depends on filament selection: knot tracking gives 1101–1112 across brightness quartiles | `results/crab_robustness.json`, `results/crab_convergence_checks.json` |
 | Whole-image warp fit (post-unblinding; three filters plus 1994–95 imaging) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE; largest systematic term the 4.3 yr spread between filters; 1108.2 CE in F673N alone; ordinary least squares gives 1115.3 and is excluded for its sensitivity to outliers | `results/crab_extended_global.json` |
 | Dates by position angle vs Martin et al. 2025 (digitised) | east and west sectors early, as Martin et al. find; eight-sector r = 0.87 about our centre but 0.10 about Martin et al.'s, so the full pattern is not robust | `results/crab_robustness.json`, `results/crab_final_checks.json` |
-| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 kpc at the blinded date if as deep as wide (light-weighted); 1.55–2.18 with the major or minor width; count weighting 1.61 (1.39–1.98); consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
-| Blinded fit with the WFC3 pixel scale from the WCS determinant (post-unblinding) | 1101.5 CE (+1.9 yr); the matched 20″ date moves 0.03 yr | `results/crab_convergence_checks.json` |
+| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 ± 0.24 kpc (from analysis variants) at the blinded date, conditional on equal mean widths (light-weighted); 1.55–2.18 with the major or minor width; count weighting 1.61 (1.39–1.98); consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
+| Blinded fit with the WFC3 pixel scale from the WCS determinant (post-unblinding) | 1101.5 CE (+1.9 yr); the matched 20″ estimate changes by −0.03 yr at the original stopping criterion and −0.15 yr in the later-iteration mean | `results/crab_convergence_checks.json` |
 | Pulsar trace-back | depends on the adopted centre (1104 vs 1179 CE with the VLBI motion), so it cannot test 1054 | `results/crab_blind_age.json`, `results/crab_extended_*.json` |
 | Exploratory re-imaging (not blind) | fine-structure correlation 0.945 (0.181 unmoved) | `results/crab_epoch_reimaging.json` |
 | Rewind curve (not blind; the social figure) | correlation against years rewound: 0.181 unmoved, 0.945 at Hubble's epoch; any convergence date 1071–1146 CE gives 0.938–0.947, so the curve does not pin the rate | `results/rewind_curve.json`, `results/rewind_curve.png` |
@@ -33,9 +33,9 @@ Archived results are kept exactly as produced, so two labels inside them are cor
 
 - `results/crab_vs_literature.json`, top-level note: "blind = pre-registered" means the protocol was committed in advance to
   the author's private repository with the numerical scales masked; it was not registered in a public, independent registry.
-- `results/crab_robustness.json`, `magnification_matched.method`: "Iterated to convergence" holds under the stopping rule for
-  the 10″ and 20″ runs only. The 40″ run stopped at the iteration cap without converging, and the 20″ run keeps varying by
-  about 0.3 yr when iterated further (`results/crab_convergence_checks.json`).
+- `results/crab_robustness.json`, `magnification_matched.method`: "Iterated to convergence": the original stopping criterion was met
+  for the 10″ and 20″ fits, but continued iteration does not reliably converge for the 20″ fit (it keeps varying by about
+  0.3 yr), and the 40″ run stopped at the iteration cap without converging (`results/crab_convergence_checks.json`).
 
 ## What is here
 
@@ -205,7 +205,8 @@ python -I tools/paper/crab_robustness.py --work BLIND --gaia GAIA/gaia.csv      
                                                                                  # (needs the HST images named in BLIND/registrations.json; ~10 min)
 python -I tools/paper/crab_final_checks.py --work BLIND --cache ROBUST          # NOT blind; -> results/crab_final_checks.json
                                                                                  # (ROBUST: crab_robustness.py's cache, default BLIND/../robustness; ~10 s)
-python -I tools/paper/crab_convergence_checks.py --work BLIND --gaia GAIA/gaia.csv --cache ROBUST  # NOT blind; tens of minutes
+python -I tools/paper/crab_convergence_checks.py --work BLIND --gaia GAIA/gaia.csv --robustness-cache ROBUST \
+    --cache CONVERGENCE                                                          # NOT blind; tens of minutes
                                                                                  # -> results/crab_convergence_checks.json
 python -I tools/paper/crab_note_figure.py --blind BLIND                          # -> results/crab_note_figure.{png,pdf,json}
                                                                                  # (reads results/crab_robustness.json and crab_final_checks.json)
@@ -260,8 +261,8 @@ The analysis code is unchanged except:
   elsewhere were shortened.
 
 The archived results are unchanged except `results/crab_resampling_control.json` and `results/rewind_curve.json`,
-whose two `inputs` paths each (local folders on the author's machine) now read `<local scratch>/...`. The documents are unchanged except three
-non-scientific edits: a private draft link in `docs/paper/short-form-rnaas.md`, a local scratch path in
+whose two `inputs` paths each (local folders on the author's machine) now read `<local scratch>/...`. `docs/paper/short-form-rnaas.md` is the clean final text of the note (the AASTeX source is `docs/paper/rnaas/crab_note.tex`). The other documents are unchanged except
+non-scientific edits: a local scratch path in
 `docs/research/2026-12-02-crab-round2.md`, and a comment in `docs/paper/rnaas/crab_note.tex`. The original bytes of
 every file are in the `provenance-history` branch if it is published (see `PROVENANCE.md`).
 
