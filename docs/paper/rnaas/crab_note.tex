@@ -1,82 +1,76 @@
-% Research Notes of the AAS submission: the Crab Nebula's filament convergence date.
-% Text mirrors docs/paper/short-form-rnaas.md.
-% Figure: crab_note_figure.pdf (copy of docs/research/figures/crab_note_figure.pdf, vector text).
-% Class: AASTeX v7 with the RNAAS option (check the current class file name on journals.aas.org before compiling).
-% Before submitting: confirm the AI-use statement and add the author's affiliation and ORCID.
+% Research Notes of the AAS submission. Text mirrors docs/paper/short-form-rnaas.md.
+% Figure: crab_note_figure.pdf (vector text). Class: AASTeX v7 with the RNAAS option (check the current class file name).
+% Before submitting: confirm the AI-use statement, insert the public repository/Zenodo DOI, add ORCID.
 \documentclass[RNAAS]{aastex701}
-
 \begin{document}
-
 \title{The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging}
-
 \author{Craig Spergel}
 \affiliation{Spergel Health AI, LLC}
-
 \begin{abstract}
-I measured the Crab Nebula's filament convergence date from Gaia-registered Hubble [S\,{\sc ii}] images separated by 24 years. After an exploratory analysis of the same images, I committed the protocol and masked the expansion and distance scales. A homologous fit to 146 patches gives $1099.6 \pm 2.3$ (statistical) $\pm 7.9$ (systematic) CE. Combining this result with SITELLE velocities gives $1.81 \pm 0.24$~kpc if the line-of-sight width equals the mean projected width; the projected major or minor width gives 1.55 or 2.18~kpc. The original pulsar trace-back missed the fitted centre by $1.22'' \pm 0.33''$, a result visible before unblinding. A separately specified 97-image analysis gives a signed offset of $-0.78'' \pm 0.60''$. The convergence date measures the filaments' extrapolated expansion and falls about 46 years after the historical supernova.
+I measured the Crab Nebula's filament convergence date from Gaia-registered Hubble [S\,{\sc ii}] images taken 24 years apart. A homologous fit to 146 cross-correlated patches, run with the expansion and distance scales masked, gave 1099.6 $\pm$ 2.3 (statistical) $\pm$ 7.9 (systematic) CE. After unblinding I found that the patch matching ignored the 2.7\% expansion within each patch, which biases that fit early by 7.7 $\pm$ 1.9 years. Matching each patch after removing the expansion gives 1108.3 $\pm$ 1.6 (statistical) CE, the same as a whole-image fit (1108.3 $\pm$ 0.8 $\pm$ 5.1 CE) and consistent with \citet{Martin2025}. Dates in eight position-angle sectors reproduce their east--west-early pattern. With SITELLE velocities, the nebula's depth extent implies 1.5--2.2 kpc depending on its assumed elongation, consistent with the VLBI parallax distance.
 \end{abstract}
 
 \section{Introduction}
 
-The Crab Nebula expands nearly homologously, so a filament's radial velocity gives its depth \citep{Martin2021,Ding2026}. My 3D model of the nebula places 1,137,361 velocity components, from my fit of the public 2022 CFHT SITELLE cube \citep{Grandmont2012}, at depth $(v - v_c)/e$, with the expansion rate $e$ from the convergence date of \citet{Martin2025}, 1105.5 CE. Every depth rests on $e$, and the depth's scale against the sky axes rests on the distance.
-
-Convergence dates span roughly 1091--1172 CE \citep{Trimble1968,Nugent1998,Bietenholz2015}; Martin et al.\ obtain 1105.5 by fitting but 1140.5 by closest approach on the same data. \citet{Kaplan2008} traced the pulsar back to the expansion centre. Here I re-measure $e$ from Hubble images alone and compare the implied depth scale with the VLBI parallax distance, $1.90^{+0.22}_{-0.18}$~kpc \citep{Lin2023}.
+The Crab Nebula expands nearly homologously, so a filament's radial velocity gives its depth (\citealt{Martin2021}; \citealt{Ding2026}), and the expansion rate sets the depth scale. Main-nebula convergence dates span 1091--1172 CE (\citealt{Duncan1939}; \citealt{Trimble1968}; \citealt{Wyckoff1977}; \citealt{Nugent1998}; \citealt{Bietenholz2015}); the northern jet gives 1055 $\pm$ 24 CE (\citealt{Rudie2008}). \citet{Martin2025} obtain 1105.5 $\pm$ 0.5 CE from 19,974 ground-based proper motions, with dates that vary by position angle. Here I measure the date from Hubble images alone, across a 24-year baseline.
 
 \section{Data and method}
 
-\textbf{Images.} Hubble [S\,{\sc ii}] F673N mosaics from WFPC2 program 8222 (1999.78--2002.02) and WFC3/UVIS program 17500 (2024.14--2024.18; \citealt{Blair2026}), from MAST, each registered to Gaia DR3 field stars \citep{Gaia2023} at its epoch.
+Hubble [S\,{\sc ii}] F673N mosaics from WFPC2 program 8222 (1999.78--2002.02) and WFC3/UVIS program 17500 (2024.14--2024.18; \citealt{Blair2026}) were each registered to Gaia DR3 field stars (\citealt{Gaia2016,Gaia2023}) at their epochs. After masking stars and removing smooth synchrotron light (2.0$''$ high-pass), I located 20$''$ templates from 2000 in the 2024 mosaic by normalised cross-correlation and fitted homologous expansion plus rotation for the convergence date and centre, using patches at least 40$''$ from the pulsar with 4$\sigma$ clipping. Errors come from bootstrap resampling of patches; systematics from registration, patch size, patch centre, weighting and filter variants.
 
-\textbf{Expansion.} After masking stars and removing smooth synchrotron light ($2.0''$ high-pass), I located $20''$ templates from 2000 in the 2024 mosaic by normalised cross-correlation and fitted homologous expansion plus rotation for the convergence date $t_{\rm conv}$ and centre $c$, using patches at least $40''$ from the pulsar, with $4\sigma$ clipping. Statistical errors come from 1,000 bootstrap resamples of the accepted patches; systematics from registration, patch size, patch centre, weighting and filter-mismatch variants.
-
-\textbf{Distance.} Each SITELLE component's depth is $Z = (v - v_c)(2022.98 - t_{\rm conv})$. The distance compares the light-weighted 10--90\% width of $Z$ with the mean projected width over 36 position angles, assuming they are equal. A Kolmogorov--Smirnov test compares the profiles after centring each and dividing it by its own width, so it checks shape only: stretching every depth changes the distance but not the statistic.
-
-\textbf{Pulsar.} The pulsar's 2000 and 2024 positions give its proper motion; the test failed if its track's miss distance from $c$ exceeded three times its uncertainty.
-
-\textbf{Blinding.} After an exploratory re-imaging of the same files (Section~4), I committed the protocol to the project's git repository, froze the code and unblinded once, all on 1 December 2026; the repository is timestamped but is not a public registry. Sealed positive factors scaled the displacements, the pulsar's speed and the distance. Scaling keeps directions, so the pulsar's miss distance was visible before unblinding; its criterion was not changed.
+I wrote the protocol before this run, after an exploratory analysis of the same images by a different method, and hid the expansion and distance scales behind sealed random factors until the code was frozen; the analysis is blinded but not pre-registered. Everything in Sections 3.2 onward was done after unblinding.
 
 \section{Results}
 
-Two of the three pre-registered measurements passed (Figure~\ref{fig:1}d--f).
+\subsection{The blinded fit}
 
-\textbf{Convergence date: $1099.6 \pm 2.3$ (stat) $\pm 7.9$ (sys) CE}, from 146 of 168 eligible patches, consistent with \citet{Martin2025} at $-0.7\sigma$. It is systematics-limited: $10''$ patches give 1103.2 CE and $40''$ patches 1091.7 CE, and geometric rather than light-weighted patch centres move it by 5.0 years. Resampling whole WFPC2 pointings, or sky cells 40--$90''$ across, gives 1.7--3.0 years of statistical scatter (a check made after unblinding). The date marks when the filaments, run back at today's speeds, meet: $46 \pm 8$ years after 1054, as expected if the pulsar wind has accelerated the filaments since the explosion \citep{Trimble1968,Bietenholz2015}.
+The blinded fit gave 1099.6 $\pm$ 2.3 (stat) $\pm$ 7.9 (sys) CE from 146 of 168 eligible patches. Its patch-size and patch-centre variants trended the same way: 10$''$, 20$''$ and 40$''$ patches gave 1103.2, 1099.6 and 1091.7 CE, and geometric rather than light-weighted centres 1094.6 CE.
 
-\textbf{Distance: $1.81 \pm 0.24$~kpc} if the line-of-sight width (1.65~pc) equals the mean projected width ($187.7''$); the major or minor width gives 1.55 or 2.18~kpc. It is consistent with VLBI. The $\pm 0.24$~kpc comes mainly from weighting and quantile choices; the 1.55--2.18~kpc range shows the leverage of the geometric assumption. The shape test passed (KS 0.028, the smallest over 36 directions, against 0.121, the largest sky-to-sky value), but the line-of-sight elongation remains unconstrained.
+\subsection{The bias and its correction}
 
-\textbf{Pulsar: failed.} The track missed $c$ by $1.22'' \pm 0.33''$, 3.8 times its quoted uncertainty (closest approach $1129 \pm 30 \pm 23$ CE). My motion is 1.1--1.4~mas~yr$^{-1}$ high in declination against Gaia and VLBI, traced to the single 2000-epoch position. A follow-up designed after unblinding, then separately specified and blinded, used 97 images from 20 programs over 1994--2024: motion $(-11.27 \pm 0.71, +3.19 \pm 0.60)$~mas~yr$^{-1}$, signed offset $-0.78'' \pm 0.60''$ (passes), closest approach $1111 \pm 60$ CE. The same signed calculation gives $-1.22'' \pm 0.33''$ for the original: a smaller offset and a nearly doubled uncertainty both carried the retest under the threshold.
+That trend has a cause. Each patch's template was matched by translation only, although the nebula grew 2.7\% between epochs, and the measured shift was assigned to a point slightly off the patch's effective centre. Both effects shrink the fitted expansion and push the date early, more so for larger patches. Remeasuring with the 2024 mosaic first shrunk by the current model, then iterating, gives 1105.2 $\pm$ 0.9, 1108.3 $\pm$ 1.6 and 1106.7 $\pm$ 2.6 CE for 10$''$, 20$''$ and 40$''$ patches; patch centres no longer matter (0.1--0.3 years), and the residual scatter falls from 0.092$''$ to 0.069$''$. Paired on the same 20$''$ patches, the blinded date is early by 7.7 $\pm$ 1.9 years. In a simulation warped to a known date of 1100 CE, the corrected method recovers 1099.8--1100.0 CE, while the blinded method comes out 3.1 years early at 20$''$. A whole-image warp fit, which assigns no patch positions, gives 1108.3 $\pm$ 0.8 (stat) $\pm$ 5.1 (sys) CE. I adopt \textbf{1108.3 CE, with about $\pm$5 years of systematic uncertainty}. It lies 54 years after 1054, consistent with filaments accelerated by the pulsar wind nebula (\citealt{Nugent1998}; \citealt{Hester2008}; \citealt{Bietenholz2015}).
+
+\subsection{Dates by direction}
+
+In eight 45$^\circ$ sectors about the fitted centre, the corrected dates range from 1099.7 CE (east and west) to 1119.5 CE (north-east), correlating with \citeauthor{Martin2025}'s wedge dates at r = 0.87 (Figure~\ref{fig:1}c). The sector dates depend strongly on the adopted centre.
+
+\subsection{Distance and pulsar}
+
+Each SITELLE component's depth is (v $-$ $v_c$) times the time since convergence. If the nebula is as deep as it is wide, its light-weighted 10--90\% depth extent against its mean projected width implies 1.81 kpc at the blinded date (1.80 kpc at the corrected one); for its projected major or minor width, or count rather than light weighting, 1.55--2.18 kpc. This is consistent with the VLBI parallax distance, 1.90 (+0.22/$-$0.18) kpc (\citealt{Lin2023}), but does not test it.
+
+With the VLBI proper motion, the pulsar's track passes 0.29$''$ from the blinded expansion centre, but its closest-approach date depends on which centre is used (1104 CE for the blinded centre, 1179 CE for the whole-image fit's), so it cannot test 1054. My own two-epoch proper motion was 1.1--1.4 mas/yr high in declination; a 97-image, 30-year measurement agrees with VLBI and Gaia within its errors.
 
 \section{Discussion}
 
-\textbf{Not blind.} The exploratory re-imaging measured $1127 \pm 2$ CE (statistical only) from the same files. Run back to 2000, my model matches Hubble's fine structure (correlation 0.945; 0.181 unmoved; Figure~\ref{fig:1}a--c). Under exact homology, projecting a scaled 3D model equals scaling its image, so this tests sky-plane motion. The distance comparison tests the ensemble depth scale under the assumed geometry; individual filament depths remain unverified.
+A blinded analysis protected the measurement from tuning, but not from a method bias that only checks made afterwards could reveal; I report both the blinded value and the correction. For patch-based measurements of an expanding nebula, matching templates by translation alone over a baseline with 2--3\% expansion can bias the convergence date early by several years; removing the expansion within each template avoids it.
 
-\textbf{Distance systematics.} Elongated shapes give 1.63 (oblate) to 2.10 (prolate)~kpc; signal-to-noise cuts raise the distance to 2.11~kpc, a likely blending bias in my cube fit.
-
-\textbf{For the model.} The shipped depths use 1105.5 CE; 1099.6 changes $e$ by under 1\%. The sky axes assume 1.99~kpc while depth from $v/e$ needs no distance, so at 1.81--1.90~kpc the sky axes are 5--10\% too large relative to depth. Neither test places any single filament's depth.
-
-Protocol, code and results: \url{https://github.com/cspergel/arcminute}, docs/research/2026-12-01-crab-blind-age-protocol.md and tools/paper/.
+Protocol, code and results: [public repository and Zenodo DOI].
 
 \begin{figure}[ht!]
 \plotone{crab_note_figure.pdf}
-\caption{My model against Hubble, then the blind result. (a) Hubble [S\,{\sc ii}] F673N, mean epoch 2000.4. (b) The 2022 SITELLE line emission through F673N, propagated to that epoch. (c) Both high-passed and overlaid: Hubble magenta, model green, white where they agree. (d) Displacements 2000--2024 ($\times 5$): green, the 146 patches fitted; grey, 22 clipped and 5 inside $40''$. (e) Convergence date, variants, pulsar trace-backs and published values. (f) The pulsar's track run back to the expansion centre from two images (failed) and 97 (passes).\label{fig:1}}
+\caption{Figure 1. (a) Filament displacements 2000--2024 ($\times$ 5): green, the 146 patches the blinded fit used; grey, 22 clipped and 5 inside 40$''$; the cross marks the expansion centre. (b) Convergence dates: the blinded patch fit, the magnification-matched patches and the whole-image fit (after unblinding), against published values. (c) Corrected dates by position-angle sector against \citeauthor{Martin2025}'s wedges (digitised from their figure). (d) Date against patch size for the blinded and magnification-matched fits, with the whole-image fit as a band.\label{fig:1}}
 \end{figure}
 
 \begin{acknowledgments}
-Based on NASA/ESA Hubble Space Telescope observations from MAST at STScI, operated by AURA under NASA contract NAS 5-26555 (programs 5206, 5354, 8222 and 17500, and 16 programs for the follow-up, listed in the protocol); Gaia data (ESA, DPAC), used for registration only; and CFHT SITELLE observations via the Canadian Astronomy Data Centre.
+Based on NASA/ESA Hubble Space Telescope observations (programs 8222 and 17500; the pulsar follow-up used 18 further programs, listed in the repository) obtained from MAST at STScI, operated by AURA under NASA contract NAS 5-26555. This work uses Gaia data (ESA, processed by DPAC) for astrometric registration, and CFHT SITELLE observations (program 22BD14) obtained from the Canadian Astronomy Data Centre.
 
-AI use: the analysis and figure code, the figures and the text were prepared with extensive assistance from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under my direction; OpenAI's ChatGPT reviewed the manuscript and code. I am responsible for the content.
+AI use: The analysis and figure code, the figures and the text were prepared with extensive assistance from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under my direction; OpenAI's ChatGPT reviewed the manuscript and code. I am responsible for the content.
 \end{acknowledgments}
 
 \begin{thebibliography}{}
-\bibitem[{Bietenholz} \& {Nugent}(2015)]{Bietenholz2015} Bietenholz, M.~F., \& Nugent, R.~L. 2015, MNRAS, 454, 2416
-\bibitem[{Blair} et~al.(2026)]{Blair2026} Blair, W.~P., et~al. 2026, ApJ, 997, 81
-\bibitem[{Ding} et~al.(2026)]{Ding2026} Ding, Z., et~al. 2026, ApJ, 1007, 130
-\bibitem[{Gaia Collaboration} et~al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., et~al. 2023, A\&A, 674, A1
-\bibitem[{Grandmont} et~al.(2012)]{Grandmont2012} Grandmont, F., et~al. 2012, Proc. SPIE, 8446
-\bibitem[{Kaplan} et~al.(2008)]{Kaplan2008} Kaplan, D.~L., et~al. 2008, ApJ, 677, 1201
-\bibitem[{Lin} et~al.(2023)]{Lin2023} Lin, R., et~al. 2023, ApJ, 952, 161
-\bibitem[{Martin} et~al.(2021)]{Martin2021} Martin, T., Milisavljevic, D., \& Drissen, L. 2021, MNRAS, 502, 1864
-\bibitem[{Martin} et~al.(2025)]{Martin2025} Martin, T., et~al. 2025, MNRAS, 544, 1, doi:10.1093/mnras/staf1597
-\bibitem[{Nugent}(1998)]{Nugent1998} Nugent, R.~L. 1998, PASP, 110, 831
-\bibitem[{Trimble}(1968)]{Trimble1968} Trimble, V. 1968, AJ, 73, 535
+\bibitem[{Bietenholz} \& {Nugent}(2015)]{Bietenholz2015} Bietenholz, M.~F., \& Nugent, R.~L. 2015, MNRAS, 454, 2416, doi:10.1093/mnras/stv2112
+\bibitem[{Blair} et~al.(2026)]{Blair2026} Blair, W.~P., Sankrit, R., Milisavljevic, D., et~al. 2026, ApJ, 997, 81, doi:10.3847/1538-4357/ae2adc
+\bibitem[{Ding} et~al.(2026)]{Ding2026} Ding, Z., Milisavljevic, D., Martin, T., et~al. 2026, ApJ, 1007, 130, doi:10.3847/1538-4357/ae84c0
+\bibitem[{Duncan}(1939)]{Duncan1939} Duncan, J.~C. 1939, ApJ, 89, 482, doi:10.1086/144069
+\bibitem[{Gaia Collaboration} et~al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et~al. 2016, A\&A, 595, A1, doi:10.1051/0004-6361/201629272
+\bibitem[{Gaia Collaboration} et~al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et~al. 2023, A\&A, 674, A1, doi:10.1051/0004-6361/202243940
+\bibitem[{Hester}(2008)]{Hester2008} Hester, J.~J. 2008, ARA\&A, 46, 127, doi:10.1146/annurev.astro.45.051806.110608
+\bibitem[{Lin} et~al.(2023)]{Lin2023} Lin, R., van Kerkwijk, M.~H., Kirsten, F., Pen, U.-L., \& Deller, A.~T. 2023, ApJ, 952, 161, doi:10.3847/1538-4357/acdc98
+\bibitem[{Martin} et~al.(2021)]{Martin2021} Martin, T., Milisavljevic, D., \& Drissen, L. 2021, MNRAS, 502, 1864, doi:10.1093/mnras/staa4046
+\bibitem[{Martin} et~al.(2025)]{Martin2025} Martin, T., Milisavljevic, D., Temim, T., et~al. 2025, MNRAS, 544, 1, doi:10.1093/mnras/staf1597
+\bibitem[{Nugent}(1998)]{Nugent1998} Nugent, R.~L. 1998, PASP, 110, 831, doi:10.1086/316199
+\bibitem[{Rudie} et~al.(2008)]{Rudie2008} Rudie, G.~C., Fesen, R.~A., \& Yamada, T. 2008, MNRAS, 384, 1200, doi:10.1111/j.1365-2966.2007.12799.x
+\bibitem[{Trimble}(1968)]{Trimble1968} Trimble, V. 1968, AJ, 73, 535, doi:10.1086/110658
+\bibitem[{Wyckoff} \& {Murray}(1977)]{Wyckoff1977} Wyckoff, S., \& Murray, C.~A. 1977, MNRAS, 180, 717, doi:10.1093/mnras/180.4.717
 \end{thebibliography}
-
 \end{document}
