@@ -4,16 +4,20 @@ Code, archived results and protocol for the Research Note of the AAS
 **"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"** (C. Spergel, 2026).
 
 The note measures the date at which the Crab Nebula's [S II] filaments, run back at their present speeds, converge,
-from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2), under a
-protocol committed before the measurement with the expansion and distance scales masked. Headline numbers (all in
-`results/`):
+from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2). The first
+measurement was blinded (protocol written after an exploratory look at the same images; expansion and distance scales
+masked until the code was frozen). Checks made after unblinding found that it is biased early, and the note reports
+both. Headline numbers (all in `results/`):
 
 | Measurement | Result | File |
 |---|---|---|
-| Convergence date, 146 patches | 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE | `results/crab_blind_age_results_unblinded.json` |
-| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 ± 0.24 kpc (axis bracket 1.55–2.18) | same |
-| Pulsar trace-back, two epochs | **failed** the pre-registered test (miss 1.22″ ± 0.33″) | same |
-| Pulsar trace-back, Follow-up A, 97 images | passes (signed offset −0.78″ ± 0.60″) | `results/crab_blind_age_followup_a_unblinded.json` |
+| Blinded patch fit, 146 patches | 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE | `results/crab_blind_age_results_unblinded.json` |
+| Bias of the blinded fit (post-unblinding): translation-only matching ignored the 2.7% growth inside each patch | 7.7 ± 1.9 yr early (paired, 20″ patches) | `results/crab_robustness.json` |
+| **Adopted: magnification-matched patches (post-unblinding)** | **1108.3 ± 1.6 (stat) CE, about ±5 yr systematic** | `results/crab_robustness.json` |
+| Whole-image warp fit (post-unblinding) | 1108.3 ± 0.8 (stat) ± 5.1 (sys) CE | `results/crab_extended_global.json` |
+| Dates by position angle vs Martin et al. 2025 (digitised) | r = 0.87 | `results/crab_robustness.json` |
+| Expansion-parallax distance (with SITELLE 2022 velocities) | 1.81 kpc at the blinded date if as deep as wide; 1.55–2.18 for other shapes and weightings; consistent with, not a test of, VLBI | `results/crab_blind_age_results_unblinded.json` |
+| Pulsar trace-back | depends on the adopted centre (1104 vs 1179 CE with the VLBI motion), so it cannot test 1054 | `results/crab_blind_age.json`, `results/crab_extended_*.json` |
 | Exploratory re-imaging (not blind) | fine-structure correlation 0.945 (0.181 unmoved) | `results/crab_epoch_reimaging.json` |
 
 The protocol, its amendment, the frozen code and the unblinded results were committed to a private git repository in
@@ -85,7 +89,7 @@ input file used for the blind run, so a reader can check that they have the same
   `if850?050_drc.fits`), and programs **5206** and **5354** (WFPC2, 1994–1995: F673N, F502N, F631N).
 - Follow-up A: 97 images from 20 programs (5206, 5354, 6129, 8222, 8552, 10526, 11234, 12381, 12434, 12748, 12912,
   13043, 13109, 13196, 13348, 13510, 13751, 13772, 14329, 17500). `crab_blind_age_pulsar.py manifest` rebuilds the
-  manifest from MAST by the pre-registered rule and `download` fetches it (about 28 GB); the list actually used is in
+  manifest from MAST by the protocol's rule and `download` fetches it (about 28 GB); the list actually used is in
   `results/crab_blind_age_followup_a_images.json`. A manifest built today can differ if MAST has changed.
 
 **CFHT SITELLE (Canadian Astronomy Data Centre, https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca).**
@@ -239,7 +243,7 @@ every file are in the `provenance-history` branch if it is published (see `PROVE
 
 As stated in the note: the analysis and figure code, the figures and the text were prepared with extensive assistance
 from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under the
-author's direction; OpenAI's ChatGPT reviewed the manuscript and code. The author is responsible for the content.
+author's direction; OpenAI's ChatGPT (Astra 6.2) reviewed and audited the manuscript and code. The author is responsible for the content.
 This repository was assembled the same way.
 
 ## Licences and citation

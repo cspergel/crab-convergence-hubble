@@ -2,7 +2,7 @@
 
 Dec 2, 2026 · @Craig Spergel
 
-*Short form of the long paper, formatted for Research Notes of the AAS (1,500 words including title, headings, abstract, caption, references and acknowledgements; abstract within 150; first person singular). This version: about 1,300 words, abstract 129, one multipanel figure. Restructured on 2 December after three outside reviews and an adversarial red-team pass: the blinded result is reported with the bias found after unblinding and its correction. Before submitting: confirm the AI-use statement, insert the public repository/Zenodo DOI, add ORCID. This note and the figure's file line are not part of the submission.*
+*Short form of the long paper, formatted for Research Notes of the AAS (1,500 words including title, headings, abstract, caption, references and acknowledgements; abstract within 150; first person singular). This version: about 1,300 words, abstract 129, one multipanel figure. Restructured on 2 December after three outside reviews and an adversarial red-team pass: the blinded result is reported with the bias found after unblinding and its correction. Before submitting: add the Zenodo DOI beside the repository link once minted, and an ORCID if you have one. This note and the figure's file line are not part of the submission.*
 
 ## Abstract
 
@@ -42,7 +42,7 @@ With the VLBI proper motion, the pulsar's track passes 0.29″ from the blinded 
 
 A blinded analysis protected the measurement from tuning, but not from a method bias that only checks made afterwards could reveal; I report both the blinded value and the correction. For patch-based measurements of an expanding nebula, matching templates by translation alone over a baseline with 2–3% expansion can bias the convergence date early by several years; removing the expansion within each template avoids it.
 
-Protocol, code and results: [public repository and Zenodo DOI].
+Protocol, code and results: https://github.com/cspergel/crab-convergence-hubble.
 
 ## Figure 1
 
@@ -71,4 +71,4 @@ File: docs/research/figures/crab\_note\_figure.pdf (vector text) and .png, made 
 
 **Acknowledgements.** Based on NASA/ESA Hubble Space Telescope observations (programs 8222 and 17500; the pulsar follow-up used 18 further programs, listed in the repository) obtained from MAST at STScI, operated by AURA under NASA contract NAS 5-26555. This work uses Gaia data (ESA, processed by DPAC) for astrometric registration, and CFHT SITELLE observations (program 22BD14) obtained from the Canadian Astronomy Data Centre.
 
-**AI use.** The analysis and figure code, the figures and the text were prepared with extensive assistance from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under my direction; OpenAI's ChatGPT reviewed the manuscript and code. I am responsible for the content.
+**AI use.** The analysis and figure code, the figures and the text were prepared with extensive assistance from Anthropic's Claude (through Claude Code), which wrote and ran the scripts and drafted the manuscript under my direction; OpenAI's ChatGPT (Astra 6.2) reviewed and audited the manuscript and code. I am responsible for the content.

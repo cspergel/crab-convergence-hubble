@@ -20,11 +20,7 @@ keywords:
   - pulsar
   - blind analysis
 abstract: >-
-  Analysis code, archived results, the committed protocol and the note text behind the Research Note of the AAS
-  "The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging". The filament convergence date,
-  1099.6 +- 2.3 (stat) +- 7.9 (sys) CE, is measured from Gaia-registered Hubble [S II] images 24 years apart under a
-  protocol committed before the measurement with the expansion and distance scales masked; the expansion-parallax
-  distance with CFHT SITELLE 2022 velocities is 1.81 +- 0.24 kpc.
+  Analysis code, archived results, protocol and note text behind the Research Note of the AAS "The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging". The convergence date is measured from Gaia-registered Hubble [S II] images 24 years apart (HST programs 8222 and 17500). A blinded patch fit gave 1099.6 ± 2.3 (stat) ± 7.9 (sys) CE; checks after unblinding showed it is biased early by 7.7 ± 1.9 yr because translation-only template matching ignored the 2.7% expansion within each patch. Magnification-matched patches give 1108.3 ± 1.6 (stat) CE, equal to a whole-image fit (1108.3 ± 0.8 ± 5.1 CE) and consistent with Martin et al. (2025). Code is MIT-licensed; text, figures and results are CC BY 4.0. No raw archive data are included. AI use: the code, figures and text were prepared with extensive assistance from Anthropic's Claude (Claude Code) under the author's direction, and reviewed and audited with OpenAI's ChatGPT (Astra 6.2); the author is responsible for the content.
 preferred-citation:
   type: article
   title: "The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"
