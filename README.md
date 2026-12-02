@@ -33,6 +33,9 @@ tools/
     crab_blind_age_figure.py   the blind-result plate
     crab_blind_age_blocks.py   post-unblinding: block resampling of whole pointings and sky cells (not blind)
     crab_resampling_control.py post-unblinding: the unmoved model's correlation through both resampling paths
+    crab_robustness.py         post-unblinding referee checks (NOT blind): PA sectors vs Martin+2025, clipping/loss,
+                               patch-position bias (analytic, ODR/SIMEX, injection-recovery) and a magnification-matched
+                               remeasurement (-> results/crab_robustness.{json,png,pdf})
     crab_note_figure.py        Figure 1 of the note (PNG + vector PDF)
     crab_extended.py           extended analysis (designed after unblinding, NOT blind)
     crab_vs_literature.py      comparison with published convergence dates (NOT blind)
@@ -130,7 +133,7 @@ centred at RA 5h34m32.53s, Dec +22°00′54.87″. The photograph only sets the 
 `toward_ly`, colours); the columns the note's scripts read (`ra`, `dec`, `v_kms`, line fluxes, `cube_x`, `cube_y`)
 come from the cube's own WCS and fit.
 
-**2. Exploratory re-imaging (not blind; Figure 1a–c):**
+**2. Exploratory re-imaging (not blind; Figure 1a–c of the first version of the note's figure):**
 
 ```
 python -I tools/paper/crab_epoch_reimaging.py run --model MODEL --gaia GAIA/gaia.csv --hst2000 HST8222 \
@@ -174,7 +177,10 @@ python -I tools/paper/crab_blind_age_figure.py --work BLIND --hst2024 HST17500 -
     --followup_a results/crab_blind_age_followup_a_unblinded.json               # -> results/crab_blind_age.{png,json}
 python -I tools/paper/crab_resampling_control.py --run REIMAGE --model MODEL --svo SVO
                                                                                  # -> results/crab_resampling_control.json
-python -I tools/paper/crab_note_figure.py --reimage REIMAGE --blind BLIND        # -> results/crab_note_figure.{png,pdf,json}
+python -I tools/paper/crab_robustness.py --work BLIND --gaia GAIA/gaia.csv      # NOT blind; -> results/crab_robustness.{json,png,pdf}
+                                                                                 # (needs the HST images named in BLIND/registrations.json; ~10 min)
+python -I tools/paper/crab_note_figure.py --blind BLIND                          # -> results/crab_note_figure.{png,pdf,json}
+                                                                                 # (reads results/crab_robustness.json; --reimage is no longer used)
 ```
 
 **6. Extended analysis (NOT blind; `docs/research/2026-12-01-crab-extended-analysis.md`).** It finds the Hubble images
