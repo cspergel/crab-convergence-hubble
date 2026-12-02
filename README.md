@@ -101,6 +101,8 @@ No raw data are redistributed here. Everything is public from the archives below
 input file used for the blind run, so a reader can check that they have the same files.
 
 **Hubble (MAST, https://mast.stsci.edu).**
+The Hubble observations used are collected under the MAST dataset DOI [10.17909/sbt3-3d59](https://doi.org/10.17909/sbt3-3d59) (168 observations: programs 8222, 17500, 5206 and 5354 in F502N, F631N and F673N, including the Hubble Legacy Archive mosaics).
+
 - Program **8222** (PI J. Hester), WFPC2, F673N: the Hubble Legacy Archive drizzled WF mosaics
   `hst_08222_0N_wfpc2_f673n_wf_drz.fits`, N = 1–8, plus the single exposures of pointing 04
   (`hst_08222_04_wfpc2_f673n_wf_01_drz.fits`, `..._wf_02_drz.fits`) for the noise nulls.
