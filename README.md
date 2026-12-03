@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760977.svg)](https://doi.org/10.5281/zenodo.24760977)
 
 Code, archived results and protocol for the Research Note of the AAS
-**"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"** (C. Spergel, 2026).
+**"The Crab Nebula's Filament Convergence Date from Two Decades of Hubble Imaging"** (C. Spergel, 2026). Submitted to RNAAS on 2 December 2026; the submitted source is `docs/paper/rnaas/crab_note.tex` with `crab_note_figure.pdf`.
 
 The note measures the date at which the Crab Nebula's [S II] filaments, run back at their present speeds, converge,
 from Gaia-registered Hubble images 24 years apart (WFPC2 1999.8–2002.0 and WFC3/UVIS 2024.1–2024.2). The protocol-based
